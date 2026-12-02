@@ -1,0 +1,4 @@
+discord.py==2.7.1
+ephem==4.2.1
+requests==2.34.2
+tzdata==2026.6
