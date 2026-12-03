@@ -1,0 +1,6 @@
+services:
+  daily-report:
+    build: .
+    image: daily-report:latest
+    env_file:
+      - .env
