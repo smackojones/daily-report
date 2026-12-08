@@ -1,7 +1,7 @@
 from datetime import date, datetime, time
 from zoneinfo import ZoneInfo
 
-import requests
+from http_client import get_json
 
 NHL_SCHEDULE_URL = "https://api-web.nhle.com/v1/schedule"
 
@@ -11,12 +11,7 @@ def get_nhl_games(
     report_timezone: ZoneInfo,
     earliest_start_time: time,
 ) -> list[str]:
-    response = requests.get(
-        f"{NHL_SCHEDULE_URL}/{game_date.isoformat()}",
-        timeout=15,
-    )
-    response.raise_for_status()
-    schedule = response.json()
+    schedule = get_json(f"{NHL_SCHEDULE_URL}/{game_date.isoformat()}")
 
     schedule_day = next(
         (
